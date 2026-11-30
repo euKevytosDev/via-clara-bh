@@ -1,19 +1,20 @@
 :root {
-  --bg: #f7f7f5;
-  --bg-elevated: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f0f0ee;
-  --line: #e4e4e0;
-  --text: #1c1c1a;
-  --muted: #5c5c57;
-  --accent: #1f4b3f;
-  --accent-hover: #16382f;
-  --danger: #8b2e2e;
-  --danger-soft: #f6ecec;
-  --warn: #7a5b1e;
-  --warn-soft: #f5f0e6;
-  --ok: #1f4b3f;
-  --ok-soft: #e8f1ee;
+  --bg: #0f1113;
+  --bg-elevated: #16191d;
+  --surface: #171a1f;
+  --surface-2: #1e2329;
+  --line: #2a3038;
+  --text: #ecece8;
+  --muted: #9aa1ab;
+  --accent: #d4a017;
+  --accent-hover: #e0b12a;
+  --accent-text: #141414;
+  --danger: #e07070;
+  --danger-soft: #2a1818;
+  --warn: #d4a017;
+  --warn-soft: #2a2416;
+  --ok: #6bbf9a;
+  --ok-soft: #16221e;
   --radius: 8px;
   --font: 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --max: 1080px;
@@ -39,6 +40,7 @@ body {
   font-size: 1.05rem;
   font-weight: 400;
   overflow-x: hidden;
+  color-scheme: dark;
 }
 
 .page-bg {
@@ -71,7 +73,7 @@ select {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  background: rgba(247, 247, 245, 0.96);
+  background: rgba(15, 17, 19, 0.96);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
 }
@@ -128,7 +130,7 @@ select {
   padding: 0.65rem 1rem;
   border-radius: 6px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-text);
   font-weight: 600;
   font-size: 0.92rem;
   transition: background 0.2s ease;
@@ -239,7 +241,7 @@ select {
 
 .btn--primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-text);
 }
 
 .btn--primary:hover {
@@ -253,7 +255,7 @@ select {
 }
 
 .btn--ghost:hover {
-  border-color: #cfcfc9;
+  border-color: #3a424c;
   background: var(--surface-2);
 }
 
@@ -359,7 +361,7 @@ section {
 
 .stat-card:hover {
   transform: none;
-  border-color: #d2d2cc;
+  border-color: #3a424c;
 }
 
 .stat-card__icon {
@@ -591,7 +593,7 @@ section {
 .field input {
   width: 100%;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--bg-elevated);
   color: var(--text);
   border-radius: 6px;
   padding: 0.85rem 0.95rem;
@@ -600,7 +602,11 @@ section {
 
 .field select:focus,
 .field input:focus {
-  border-color: #b8b8b0;
+  border-color: #4a5562;
+}
+
+.field input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
 }
 
 .sim-form .btn {
@@ -629,7 +635,7 @@ section {
   padding: 0.35rem;
   max-height: 240px;
   overflow: auto;
-  background: #fff;
+  background: var(--surface);
 }
 
 .suggest__item {
@@ -680,7 +686,7 @@ section {
 
 .chip {
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--bg-elevated);
   color: var(--muted);
   border-radius: 999px;
   padding: 0.4rem 0.7rem;
@@ -690,7 +696,7 @@ section {
 }
 
 .chip:hover {
-  border-color: #cfcfc9;
+  border-color: #3a424c;
   background: var(--surface-2);
   color: var(--text);
 }
@@ -704,7 +710,7 @@ section {
   width: 100%;
   height: 100%;
   min-height: 360px;
-  background: #ecece8;
+  background: var(--bg-elevated);
 }
 
 .map-note {
@@ -714,7 +720,7 @@ section {
   top: 0.85rem;
   padding: 0.4rem 0.65rem;
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   font-size: 0.75rem;
   color: var(--muted);
@@ -740,17 +746,17 @@ section {
 
 .alert--high {
   background: var(--danger-soft);
-  border-color: #e2caca;
+  border-color: #5a3030;
 }
 
 .alert--medium {
   background: var(--warn-soft);
-  border-color: #e4d9c0;
+  border-color: #5a4a28;
 }
 
 .alert--low {
   background: var(--ok-soft);
-  border-color: #c9ddd6;
+  border-color: #2f4a40;
 }
 
 .alert strong {
@@ -768,7 +774,7 @@ section {
 
 .result-card {
   padding: 1.25rem 1.2rem;
-  background: #fff;
+  background: var(--bg-elevated);
 }
 
 .result-card small {
@@ -875,7 +881,7 @@ section {
 
 .leaflet-container {
   font: inherit;
-  background: #ecece8;
+  background: var(--bg-elevated);
 }
 
 .reveal {
@@ -929,7 +935,7 @@ section {
   .hero__media img {
     height: 100%;
     max-height: none;
-    opacity: 0.28;
+    opacity: 0.22;
   }
 
   .hero {
