@@ -135,8 +135,8 @@ document.querySelector('#app').innerHTML = `
           </p>
           <p>
             A ViaClara BH organiza esse diagnóstico em linguagem acessível e permite testar,
-            na prática, o efeito de mudar horário ou rota — sem depender de aplicativos pagos
-            ou chaves de API comerciais.
+            na prática, o efeito de mudar horário ou rota com base em dados georreferenciados
+            e simulação de deslocamento.
           </p>
         </div>
 
@@ -196,8 +196,8 @@ document.querySelector('#app').innerHTML = `
             <p>Mostra estimativa de CO₂ evitado ao reduzir o para-e-anda — alinhado ao ODS 11.</p>
           </article>
           <article class="feature reveal">
-            <h3>Mapa interativo gratuito</h3>
-            <p>Visualiza BH com OpenStreetMap/Leaflet, sem chave paga de mapas comerciais.</p>
+            <h3>Mapa interativo</h3>
+            <p>Visualiza Belo Horizonte com a API do OpenStreetMap, traçando rotas reais sobre o mapa da cidade.</p>
           </article>
           <article class="feature reveal">
             <h3>Educação em mobilidade</h3>
