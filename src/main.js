@@ -634,7 +634,7 @@ document.querySelectorAll('.chip-row').forEach((row) => {
   })
 })
 
-async function runSimulation() {
+async function runSimulation({ scroll = true } = {}) {
   const fromValue = selected.from || fromInput.value.trim()
   const toValue = selected.to || toInput.value.trim()
   const time = document.querySelector('#time').value
@@ -656,7 +656,9 @@ async function runSimulation() {
     fromInput.value = result.origin.label
     toInput.value = result.destination.label
     drawResult(result)
-    document.querySelector('#results').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    if (scroll) {
+      document.querySelector('#results').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    }
   } catch (error) {
     showError(error.message || 'Erro inesperado ao simular')
   } finally {
@@ -667,7 +669,7 @@ async function runSimulation() {
 
 document.querySelector('#sim-form').addEventListener('submit', (event) => {
   event.preventDefault()
-  runSimulation()
+  runSimulation({ scroll: true })
 })
 
 const nav = document.querySelector('#nav')
@@ -706,7 +708,13 @@ mapIo.observe(mapWrap)
 
 window.addEventListener('resize', () => map.invalidateSize())
 
+// Remove hash da URL no carregamento para não pular a página para baixo
+if (window.location.hash) {
+  history.replaceState(null, '', window.location.pathname + window.location.search)
+  window.scrollTo(0, 0)
+}
+
 requestAnimationFrame(() => {
   map.invalidateSize()
-  runSimulation()
+  runSimulation({ scroll: false })
 })
