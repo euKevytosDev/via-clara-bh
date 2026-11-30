@@ -7,14 +7,10 @@ import markerShadow from 'leaflet/dist/images/marker-shadow.png'
 import { bhCenter } from './corridors.js'
 import { quickPlaces, simulateRoute } from './simulator.js'
 import { searchAddresses } from './geo.js'
-import { icons } from './icons.js'
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
 const imgTransito1 = asset('images/transito-bh-1.webp')
 const imgTransito2 = asset('images/transito-bh-2.webp')
-
-document.documentElement.style.setProperty('--img-transito-1', `url("${imgTransito1}")`)
-document.documentElement.style.setProperty('--img-transito-2', `url("${imgTransito2}")`)
 
 delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.mergeOptions({
@@ -31,12 +27,6 @@ const quickChips = quickPlaces
   .join('')
 
 document.querySelector('#app').innerHTML = `
-  <div class="page-bg" aria-hidden="true">
-    <div class="page-bg__photo page-bg__photo--a"></div>
-    <div class="page-bg__photo page-bg__photo--b"></div>
-    <div class="page-bg__glow"></div>
-  </div>
-
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a class="brand" href="#topo">ViaClara <span>BH</span> <small>Mobilidade e Cia</small></a>
@@ -61,11 +51,9 @@ document.querySelector('#app').innerHTML = `
           width="1280"
           height="720"
         />
-        <div class="hero__veil"></div>
-        <div class="hero__traffic-strip"></div>
       </div>
       <div class="container hero__content">
-        <p class="eyebrow">Mobilidade urbana inteligente · Belo Horizonte</p>
+        <p class="eyebrow">Mobilidade urbana · Belo Horizonte</p>
         <h1>ViaClara <em>BH</em></h1>
         <p class="hero__lead">
           Plataforma da Mobilidade e Cia que traduz o congestionamento de Belo Horizonte
@@ -81,11 +69,6 @@ document.querySelector('#app').innerHTML = `
           <div><strong>ODS 11</strong> metas 11.6 e 11.7</div>
           <div><strong>Mapa ao vivo</strong> OpenStreetMap</div>
         </div>
-      </div>
-      <div class="hero__float-icons" aria-hidden="true">
-        <span class="float-icon float-icon--1">${icons.car}</span>
-        <span class="float-icon float-icon--2">${icons.bus}</span>
-        <span class="float-icon float-icon--3">${icons.signal}</span>
       </div>
     </section>
 
@@ -124,9 +107,9 @@ document.querySelector('#app').innerHTML = `
             <figcaption>Congestionamento noturno em vias de Belo Horizonte — o desafio que a ViaClara BH torna visível.</figcaption>
           </figure>
           <div class="icon-strip">
-            <div class="icon-chip">${icons.city}<span>Centro histórico e eixos comerciais</span></div>
-            <div class="icon-chip">${icons.car}<span>Alta dependência do modal individual</span></div>
-            <div class="icon-chip">${icons.clock}<span>Picos matinais e vespertinos recorrentes</span></div>
+            <div class="icon-chip"><span>Centro histórico e eixos comerciais</span></div>
+            <div class="icon-chip"><span>Alta dependência do modal individual</span></div>
+            <div class="icon-chip"><span>Picos matinais e vespertinos recorrentes</span></div>
           </div>
         </aside>
       </div>
@@ -159,17 +142,14 @@ document.querySelector('#app').innerHTML = `
 
         <div class="problem__grid">
           <article class="stat-card reveal">
-            <div class="stat-card__icon">${icons.clock}</div>
             <strong>+40 min</strong>
             <span>atraso típico simulado em pico nos eixos principais</span>
           </article>
           <article class="stat-card reveal">
-            <div class="stat-card__icon">${icons.signal}</div>
             <strong>07h–09h</strong>
             <span>janela crítica matinal com lentidão elevada</span>
           </article>
           <article class="stat-card reveal">
-            <div class="stat-card__icon">${icons.leaf}</div>
             <strong>CO₂↑</strong>
             <span>retenção eleva emissões por quilômetro rodado</span>
           </article>
@@ -200,32 +180,26 @@ document.querySelector('#app').innerHTML = `
         </div>
         <div class="feature-grid">
           <article class="feature reveal">
-            <div class="feature__icon">${icons.signal}</div>
             <h3>Leitura rápida do pico</h3>
             <p>Identifica gargalos conforme horário e corredor, com alertas compreensíveis.</p>
           </article>
           <article class="feature reveal">
-            <div class="feature__icon">${icons.route}</div>
             <h3>Alternativas simuladas</h3>
             <p>Sugere trajetos secundários e estima economia de minutos no deslocamento.</p>
           </article>
           <article class="feature reveal">
-            <div class="feature__icon">${icons.clock}</div>
             <h3>Janela ideal de saída</h3>
             <p>Indica horários próximos com menor retenção para planejar melhor o dia.</p>
           </article>
           <article class="feature reveal">
-            <div class="feature__icon">${icons.leaf}</div>
             <h3>Consciência ambiental</h3>
             <p>Mostra estimativa de CO₂ evitado ao reduzir o para-e-anda — alinhado ao ODS 11.</p>
           </article>
           <article class="feature reveal">
-            <div class="feature__icon">${icons.mapPin}</div>
             <h3>Mapa interativo gratuito</h3>
             <p>Visualiza BH com OpenStreetMap/Leaflet, sem chave paga de mapas comerciais.</p>
           </article>
           <article class="feature reveal">
-            <div class="feature__icon">${icons.city}</div>
             <h3>Educação em mobilidade</h3>
             <p>Explica padrões urbanos e incentiva escolhas mais eficientes de deslocamento.</p>
           </article>
@@ -375,9 +349,6 @@ document.querySelector('#app').innerHTML = `
     <section class="closing">
       <div class="container">
         <div class="closing__card reveal">
-          <div class="closing__icons" aria-hidden="true">
-            ${icons.bus}${icons.route}${icons.leaf}
-          </div>
           <h2>Mobilidade e Cia · ViaClara BH</h2>
           <p>
             Uma plataforma educativa e interativa para compreender o congestionamento
