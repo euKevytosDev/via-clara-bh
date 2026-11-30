@@ -481,23 +481,19 @@ function drawResult(result) {
     </div>
     <div class="result-grid">
       <article class="result-card">
-        <small>Rota principal</small>
-        <strong>${result.primary.minutes} min</strong>
-        <p>Fluxo livre ~${result.primary.freeFlowMin} min · com pico estimado ${result.primary.minutes} min</p>
+        <small>Tempo economizado</small>
+        <strong>${Math.max(0, result.alternative.timeGainMin)} min</strong>
+        <p>Comparando a rota no horário ${result.time} com a alternativa sugerida (${result.alternative.minutes} min).</p>
       </article>
       <article class="result-card">
-        <small>Rota alternativa</small>
-        <strong>${result.alternative.name}</strong>
-        <p>${result.alternative.minutes} min · ${
-          result.alternative.timeGainMin >= 0
-            ? `economia de ${result.alternative.timeGainMin} min`
-            : `${Math.abs(result.alternative.timeGainMin)} min a mais`
-        }${result.alternative.hasRealGeometry ? ' · traçado no mapa' : ''}</p>
+        <small>Melhor horário para esta rota</small>
+        <strong>${result.ideal.label}</strong>
+        <p>Nesse horário o fluxo pode ficar cerca de ${result.ideal.flowGainPct}% mais livre do que às ${result.time}.</p>
       </article>
       <article class="result-card">
-        <small>Janela ideal · ODS 11</small>
-        <strong>${result.ideal.label} · −${result.alternative.co2Kg} kg CO₂</strong>
-        <p>Fluxo pode reduzir cerca de ${result.ideal.flowGainPct}% vs. o horário simulado</p>
+        <small>CO₂ a menos</small>
+        <strong>${result.alternative.co2Kg} kg</strong>
+        <p>Estimativa de emissão evitada ao reduzir o para-e-anda do congestionamento.</p>
       </article>
     </div>
     <ul class="tips">
